@@ -133,6 +133,7 @@
     const contextPath = /*[[@{/}]]*/ '';
     const graphqlUrl = (contextPath.endsWith('/') ? contextPath.slice(0, -1) : contextPath) + '/graphql';
     let currentPage = 0;
+    let currentItems = [];
 
     function gqlRequest(query, variables = {}) {
         return $.ajax({
@@ -194,12 +195,13 @@
     }
 
     function renderTable(list) {
+        currentItems = list || [];
         const tbody = $('#productTableBody').empty();
-        if (list.length === 0) {
+        if (currentItems.length === 0) {
             tbody.append('<tr><td colspan="8" class="text-center py-4 text-muted">Không tìm thấy Product phù hợp</td></tr>');
             return;
         }
-        list.forEach(p => {
+        currentItems.forEach(p => {
             const statusBadge = p.status === 1
                 ? '<span class="badge text-bg-success">Đang bán</span>'
                 : '<span class="badge text-bg-secondary">Ngừng bán</span>';
@@ -216,7 +218,7 @@
                     <td class="text-center">${p.quantity}</td>
                     <td class="text-center">${statusBadge}</td>
                     <td class="text-end">
-                        <button class="btn btn-sm btn-outline-warning me-1" onclick='openEditModal(${JSON.stringify(p)})'><i class="bi bi-pencil"></i></button>
+                        <button class="btn btn-sm btn-outline-warning me-1" onclick="openEditModal(${p.productId})"><i class="bi bi-pencil"></i></button>
                         <button class="btn btn-sm btn-outline-danger" onclick="deleteProduct(${p.productId})"><i class="bi bi-trash"></i></button>
                     </td>
                 </tr>
@@ -243,7 +245,9 @@
         bootstrap.Modal.getOrCreateInstance(document.getElementById('productModal')).show();
     }
 
-    function openEditModal(p) {
+    function openEditModal(id) {
+        const p = currentItems.find(item => String(item.productId) === String(id));
+        if (!p) return;
         $('#modalTitle').text('Cập nhật Product #' + p.productId);
         $('#prodId').val(p.productId);
         $('#prodName').val(p.productName);

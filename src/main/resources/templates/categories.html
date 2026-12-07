@@ -100,6 +100,7 @@
     const contextPath = /*[[@{/}]]*/ '';
     const graphqlUrl = (contextPath.endsWith('/') ? contextPath.slice(0, -1) : contextPath) + '/graphql';
     let currentPage = 0;
+    let currentItems = [];
 
     function gqlRequest(query, variables = {}) {
         return $.ajax({
@@ -146,19 +147,20 @@
     }
 
     function renderTable(list) {
+        currentItems = list || [];
         const tbody = $('#categoryTableBody').empty();
-        if (list.length === 0) {
+        if (currentItems.length === 0) {
             tbody.append('<tr><td colspan="4" class="text-center py-4 text-muted">Không tìm thấy Category phù hợp</td></tr>');
             return;
         }
-        list.forEach(c => {
+        currentItems.forEach(c => {
             tbody.append(`
                 <tr>
                     <td class="fw-semibold">#${c.categoryId}</td>
                     <td class="fw-medium">${escapeHtml(c.categoryName)}</td>
                     <td><code>${escapeHtml(c.icon || '-')}</code></td>
                     <td class="text-end">
-                        <button class="btn btn-sm btn-outline-warning me-1" onclick='openEditModal(${JSON.stringify(c)})'><i class="bi bi-pencil"></i></button>
+                        <button class="btn btn-sm btn-outline-warning me-1" onclick="openEditModal(${c.categoryId})"><i class="bi bi-pencil"></i></button>
                         <button class="btn btn-sm btn-outline-danger" onclick="deleteCategory(${c.categoryId})"><i class="bi bi-trash"></i></button>
                     </td>
                 </tr>
@@ -186,7 +188,9 @@
         bootstrap.Modal.getOrCreateInstance(document.getElementById('categoryModal')).show();
     }
 
-    function openEditModal(cat) {
+    function openEditModal(id) {
+        const cat = currentItems.find(c => String(c.categoryId) === String(id));
+        if (!cat) return;
         $('#modalTitle').text('Cập nhật Category #' + cat.categoryId);
         $('#catId').val(cat.categoryId);
         $('#catName').val(cat.categoryName);
