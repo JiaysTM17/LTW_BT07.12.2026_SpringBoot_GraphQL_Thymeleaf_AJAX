@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="navbar(activePage)" class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-secondary sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" th:href="@{/}">
+            <i class="bi bi-diagram-3-fill text-danger"></i>
+            <span>LTW GraphQL &amp; Thymeleaf</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${activePage == 'home'} ? 'active fw-semibold'" th:href="@{/}">
+                        <i class="bi bi-house-door me-1"></i>Trang chủ (Home)
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${activePage == 'categories'} ? 'active fw-semibold'" th:href="@{/categories}">
+                        <i class="bi bi-folder2-open me-1"></i>Category (CRUD + Phân trang)
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${activePage == 'products'} ? 'active fw-semibold'" th:href="@{/products}">
+                        <i class="bi bi-box-seam me-1"></i>Product (CRUD + Phân trang)
+                    </a>
+                </li>
+            </ul>
+            <div class="d-flex gap-2">
+                <a class="btn btn-outline-danger btn-sm" th:href="@{/graphiql}" target="_blank">
+                    <i class="bi bi-terminal me-1"></i>GraphiQL Explorer
+                </a>
+                <a class="btn btn-outline-secondary btn-sm" th:href="@{/h2-console}" target="_blank">
+                    <i class="bi bi-database me-1"></i>H2 Console
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+</body>
+</html>
